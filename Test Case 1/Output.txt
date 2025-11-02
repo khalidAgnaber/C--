@@ -1,0 +1,25 @@
+This is a pre-processor directive: #include <stdio.h>
+
+This is a keyword: int
+
+This is a function: main(
+
+This is a delimiter: )
+
+This is a delimiter: {
+
+This is a keyword: int
+
+This is an identifier: a
+
+This is an assignment operator: =
+
+This is an identifier: b
+
+This is a arithmetic operator: +
+
+This is an identifier: c
+
+This is a delimiter: ;
+
+This is a delimiter: }

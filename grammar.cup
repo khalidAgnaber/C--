@@ -1,0 +1,109 @@
+import java_cup.runtime.*;
+
+/* Terminals */
+
+terminal INT, VOID, BOOL, IF, ELSE, WHILE, RETURN, BREAK, TRUE, FALSE;
+terminal ID, NUM;
+terminal ASSIGN, PLUS, MINUS, TIMES, DIVIDE;
+terminal LE, LT, GT, GE, EQ, NE;
+terminal SEMICOLON, LBRACE, RBRACE, LPAREN, RPAREN, LBRACKET, RBRACKET;
+terminal OR, AND, INCREMENT, DECREMENT, PLUS_EQ, MINUS_EQ, DIVIDE_EQ;
+
+/* Non-terminals */
+
+non terminal program, declaration_list, declaration, var_declaration, fun_declaration;
+non terminal var_decl_list, var_decl_id, type_specifier, params, param_list, param_type_list;
+non terminal param_id_list, param_id, compound_stmt, local_declarations, statement_list;
+non terminal statement, expression_stmt, selection_stmt, iteration_stmt, return_stmt, break_stmt;
+non terminal expression, var, simple_expression, and_expression, rel_expression;
+non terminal sum_expression, factor, constant, call, args, arg_list;
+
+/* Grammar Rules */
+
+program ::= declaration_list;
+
+declaration_list ::= declaration_list declaration
+                | declaration;
+
+declaration ::= var_declaration
+            | fun_declaration;
+
+var_declaration ::= type_specifier var_decl_list SEMICOLON;
+
+var_decl_list ::= var_decl_list SEMICOLON var_decl_id
+            | var_decl_id;
+
+var_decl_id ::= ID
+            | ID LBRACKET NUM RBRACKET;
+
+type_specifier ::= INT
+            | VOID
+            | BOOL;
+
+fun_declaration ::= type_specifier ID LPAREN params RPAREN compound_stmt;
+
+params ::= param_list
+        | /* e (empty) */;
+
+param_list ::= param_list SEMICOLON param_type_list
+            | param_type_list;
+
+param_type_list ::= type_specifier param_id_list;
+
+param_id_list ::= param_id_list SEMICOLON param_id
+            | param_id;
+
+param_id ::= ID
+        | ID LBRACKET RBRACKET;
+
+compound_stmt ::= LBRACE local_declarations statement_list RBRACE;
+
+local_declarations ::= local_declarations var_declaration
+                | /* e (empty) */;
+
+statement_list ::= statement_list statement
+            | /* e (empty) */;
+
+statement ::= expression_stmt
+            | compound_stmt
+            | selection_stmt
+            | iteration_stmt
+            | return_stmt
+            | break_stmt;
+
+expression_stmt ::= expression SEMICOLON
+            | SEMICOLON;
+
+selection_stmt ::= IF LPAREN expression RPAREN statement
+            | IF LPAREN expression RPAREN statement ELSE statement;
+
+iteration_stmt ::= WHILE LPAREN expression RPAREN statement;
+
+return_stmt ::= RETURN SEMICOLON
+            | RETURN expression SEMICOLON;
+
+break_stmt ::= BREAK SEMICOLON;
+
+expression ::= var ASSIGN expression
+            | var INCREMENT
+            | var DECREMENT
+            | var PLUS_EQ expression
+            | var MINUS_EQ expression
+            | simple_expression;
+
+var ::= ID
+    | ID LBRACKET expression RBRACKET
+    | TIMES ID;
+
+simple_expression ::= simple_expression OR and_expression
+                | and_expression;
+
+and_expression ::= and_expression AND rel_expression
+            | rel_expression;
+
+rel_expression ::= sum_expression relop sum_expression
+            | sum_expression;
+
+relop ::= LE
+        | LT
+        | GT

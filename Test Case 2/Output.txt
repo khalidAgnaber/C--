@@ -1,0 +1,78 @@
+This is a pre-processor directive: #include <stdio.h>
+
+This is a keyword: int
+
+This is a function: main(
+
+This is a delimiter: )
+
+This is a delimiter: {
+
+This is a keyword: int
+
+This is an identifier: num
+
+This is a delimiter: ;
+
+This is a function: printf(
+
+This is a string: "Enter a number: "
+
+This is a delimiter: )
+
+This is a delimiter: ;
+
+This is a function: scanf(
+
+This is a string: "%d"
+
+This is a delimiter: ,
+
+This is an identifier: &num
+
+This is a delimiter: )
+
+This is a delimiter: ;
+
+This is a function: while(
+
+This is an identifier: num
+
+This is a relational operator: !=
+
+This is an integer: 0
+
+This is a delimiter: )
+
+This is a delimiter: {
+
+This is an identifier: num
+
+This is an assignment operator: =
+
+This is an identifier: num
+
+This is an arithmetic operator: -
+
+This is an integer: 1
+
+This is a delimiter: ;
+
+This is a delimiter: }
+
+This is a function: printf(
+
+This is a string: "The operation was executed successfully"
+
+This is a delimiter: )
+
+This is a delimiter: ;
+
+This is a keyword: return
+
+This is an integer: 0
+
+This is a delimiter: ;
+
+This is a delimiter: }
+
